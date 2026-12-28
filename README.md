@@ -2,6 +2,8 @@
 
 Pequeña app web para visualizar acordes en un mástil de guitarra (12 trastes) y ver líneas de enlace desde la raíz hacia cada intervalo.
 
+El mástil se muestra en **vertical** (ceja arriba, trastes hacia abajo, 6ª a la izquierda y 1ª a la derecha), pensado para verse completo y cómodo en móvil.
+
 ## Qué incluye
 
 - `index.html`: la aplicación (single-file, sin build).
