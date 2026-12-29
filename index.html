@@ -1,14 +1,41 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8">
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Diapasón</title><meta name="theme-color" content="#121927">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="styles.css"></head><body>
-<header><h1>Diapasón</h1><p id="status" role="status"></p></header>
-<main>
-<section id="panel">
- <div id="result" aria-live="polite"></div>
- <div class="bar"><button id="play">▶ Tocar</button><button id="clear">Limpiar</button><button id="mute" aria-pressed="true">✕ Mudas</button><button id="flat" aria-pressed="false">♭ Bemoles</button><button id="lefty" aria-pressed="false">Zurdo</button><button id="share">Compartir</button></div>
- <div class="bar"><label>Afinación <select id="tuning"></select></label><label>Buscar <select id="root"></select><select id="type" aria-label="Tipo de acorde"></select></label></div>
-</section>
-<div id="neck"></div>
-</main><script src="app.js"></script></body></html>
+<meta name="theme-color" content="#121a29">
+<title>Mástil</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#121a29;color:#e6edf7;font:13px system-ui,sans-serif}
+#app{height:100vh;height:100dvh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:6px;padding:calc(6px + env(safe-area-inset-top)) 6px calc(4px + env(safe-area-inset-bottom))}
+button,select{background:#1b2a47;color:#e6edf7;border:1px solid #2f6fd0;border-radius:8px;height:32px;font:inherit;min-width:0}
+button[aria-pressed="true"]{background:#24508f;box-shadow:0 0 8px #3b82f6aa;border-color:#6aa8ff}
+.row{display:grid;gap:4px}
+#acts{grid-template-columns:repeat(4,1fr)}
+#sels{grid-template-columns:1.3fr .7fr 1fr}
+#ints{grid-template-columns:repeat(11,1fr)}
+#ints button{padding:0;font-size:12px}
+#board{flex:1;min-height:0;touch-action:manipulation}
+#board svg{display:block}
+#info{text-align:center;color:#9fb3d1;min-height:34px;line-height:17px}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="row" id="acts">
+    <button id="play">▶ Tocar</button><button id="clear">Limpiar</button><button id="mute">✕ Mudas</button><button id="flat">♭ Bemoles</button>
+    <button id="names">Notas</button><button id="links">Enlaces</button><button id="lefty">Zurdo</button><button id="share">Compartir</button>
+  </div>
+  <div class="row" id="sels">
+    <select id="tuning" aria-label="Afinación"></select><select id="root" aria-label="Raíz"></select><select id="chord" aria-label="Acorde"></select>
+  </div>
+  <div class="row" id="ints"></div>
+  <div id="board"></div>
+  <div id="info" aria-live="polite"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
